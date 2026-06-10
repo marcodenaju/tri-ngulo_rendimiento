@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los tres pilares</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0a0a0a; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #e0e0e0; }
+
+  .wrapper { padding: 2rem 1rem 4rem; max-width: 900px; margin: 0 auto; }
+
+  .header { text-align: center; margin-bottom: 2.5rem; }
+  .header .sup { font-size: 11px; letter-spacing: 0.2em; color: #555; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .header h1 { font-size: 2.2rem; font-weight: 300; color: #fff; line-height: 1.2; }
+  .header h1 em { color: #c9a84c; font-style: normal; font-weight: 500; }
+  .header .sub { font-size: 13px; color: #444; margin-top: 0.4rem; }
+
+  /* Grid: 1 col mobile, 2 col desktop con top spanning */
+  .grid { display: flex; flex-direction: column; gap: 1px; background: #1a1a1a; border: 1px solid #1a1a1a; border-radius: 10px; overflow: hidden; }
+  @media (min-width: 620px) {
+    .grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; }
+    .panel-top { grid-column: 1 / 3; }
+  }
+
+  .panel { background: #0d0d0d; padding: 1.5rem 1.5rem 1rem; }
+  .panel-meta { margin-bottom: 1rem; }
+  .panel-num { font-size: 10px; color: #3a3a3a; letter-spacing: 0.15em; }
+  .panel-label { font-size: 10px; color: #444; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px; }
+  .panel-title { font-size: 1.3rem; font-weight: 300; color: #e0e0e0; margin-top: 2px; }
+  .panel-title em { color: #c9a84c; font-style: normal; font-weight: 500; }
+  .panel-sub { font-size: 10px; color: #3a3a3a; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px; }
+
+  /* SVG triangle */
+  .tri-svg { width: 100%; display: block; cursor: default; }
+  .tri-node { cursor: pointer; pointer-events: all; }
+  .tri-node circle { transition: fill 0.2s, stroke 0.2s; pointer-events: all; }
+  .tri-node:hover circle, .tri-node:focus circle { fill: #1a1600; stroke: #c9a84c; }
+  .tri-node text { pointer-events: none; }
+
+  .footer-line { text-align: center; margin-top: 2rem; font-size: 11px; color: #2a2a2a; letter-spacing: 0.1em; }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.9); z-index: 200;
+    align-items: flex-start; justify-content: center;
+    overflow-y: auto; padding: 1.5rem 1rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: #0f0f0f; border: 1px solid #222;
+    border-radius: 12px; max-width: 680px; width: 100%;
+    padding: 1.8rem 1.5rem; position: relative; margin: auto;
+  }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: none; border: none; color: #444;
+    font-size: 24px; cursor: pointer; line-height: 1; padding: 4px 8px;
+  }
+  .modal-close:hover { color: #c9a84c; }
+  .modal h2 { font-size: 1.25rem; font-weight: 500; color: #fff; margin-bottom: 0.2rem; }
+  .modal .mtag { font-size: 10px; letter-spacing: 0.12em; color: #555; text-transform: uppercase; margin-bottom: 1.2rem; }
+  .modal h3 { font-size: 0.8rem; font-weight: 600; color: #c9a84c; letter-spacing: 0.12em; text-transform: uppercase; margin: 1.3rem 0 0.4rem; }
+  .modal p, .modal li { font-size: 14px; line-height: 1.75; color: #bbb; }
+  .modal ul { padding-left: 1.3rem; }
+  .modal li { margin-bottom: 0.3rem; }
+  .hl { color: #fff; font-weight: 500; }
+  .modal .sources { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #1a1a1a; }
+  .modal .sources h3 { color: #444; }
+  .modal .sources p { font-size: 12px; color: #3a3a3a; line-height: 1.6; }
+
+  @media (max-width: 480px) {
+    .wrapper { padding: 1.2rem 0.75rem 3rem; }
+    .header h1 { font-size: 1.7rem; }
+    .modal { padding: 1.4rem 1rem; }
+    .modal p, .modal li { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="header">
+    <p class="sup">El triángulo del rendimiento</p>
+    <h1>Los tres <em>pilares</em></h1>
+    <p class="sub">Tocá cada nodo para ver la información basada en evidencia</p>
+  </div>
+
+  <div class="grid">
+
+    <!-- PANEL 1: arriba full -->
+    <div class="panel panel-top">
+      <div class="panel-meta">
+        <p class="panel-num">01 / 03</p>
+        <p class="panel-label">Los tres pilares de</p>
+        <h2 class="panel-title">Un buen <em>entrenamiento</em></h2>
+        <p class="panel-sub">Rendimiento &amp; recuperación</p>
+      </div>
+      <!-- viewBox 300x200, vértices: top(150,18) BL(24,182) BR(276,182) -->
+      <svg class="tri-svg" viewBox="-32 -32 364 284" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Triangulo entrenamiento" style="pointer-events:all;">
+        <polygon points="150,18 24,182 276,182" fill="none" stroke="#222" stroke-width="1.2" stroke-dasharray="5,4"/>
+        <circle cx="24" cy="182" r="3" fill="#222"/>
+        <circle cx="276" cy="182" r="3" fill="#222"/>
+        <circle cx="150" cy="18" r="3" fill="#222"/>
+
+        <!-- Nodo top: Sueño -->
+        <g class="tri-node" data-key="sueno" role="button" tabindex="0" aria-label="Sueño">
+          <circle cx="150" cy="18" r="28" fill="#141414" stroke="#2a2a2a" stroke-width="1.2"/>
+          <text x="150" y="23" text-anchor="middle" font-size="22" font-family="Apple Color Emoji,Segoe UI Emoji,sans-serif">🛏️</text>
+          <text x="150" y="58" text-anchor="middle" font-size="11" fill="#aaa" font-family="-apple-system,BlinkMacSystemFont,sans-serif">8 hs sueño</text>
+        
+          <rect x="118" y="-14" width="64" height="64" fill="transparent" style="cursor:pointer"/>
+        </g>
+
+        <!-- Nodo BL: Cafeína -->
+        <g class="tri-node" data-key="cafeina" role="button" tabindex="0" aria-label="Cafeina">
+          <circle cx="24" cy="182" r="28" fill="#141414" stroke="#2a2a2a" stroke-width="1.2"/>
+          <text x="24" y="187" text-anchor="middle" font-size="22" font-family="Apple Color Emoji,Segoe UI Emoji,sans-serif">☕</text>
+          <text x="24" y="218" text-anchor="middle" font-size="11" fill="#aaa" font-family="-apple-system,BlinkMacSystemFont,sans-serif">Cafeína</text>
+        
+          <rect x="-8" y="150" width="64" height="64" fill="transparent" style="cursor:pointer"/>
+        </g>
+
+        <!-- Nodo BR: Carbos pre -->
+        <g class="tri-node" data-key="carbospre" role="button" tabindex="0" aria-label="Carbos pre">
+          <circle cx="276" cy="182" r="28" fill="#141414" stroke="#2a2a2a" stroke-width="1.2"/>
+          <text x="276" y="187" text-anchor="middle" font-size="22" font-family="Apple Color Emoji,Segoe UI Emoji,sans-serif">🍌</text>
+          <text x="276" y="218" text-anchor="middle" font-size="11" fill="#aaa" font-family="-apple-system,BlinkMacSystemFont,sans-serif">Carbos pre</text>
+        
+          <rect x="244" y="150" width="64" height="64" fill="transparent" style="cursor:pointer"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- PANEL 2: abajo izquierda -->
+    <div class="panel">
+      <div class="panel-meta">
+        <p class="panel-num">02 / 03</p>
+        <p class="panel-label">Los tres pilares para</p>
+        <h2 class="panel-title">Ganancia <em>muscular</em></h2>
+        <p class="panel-sub">Estímulo &amp; suplementación</p>
+      </div>
+      <svg class="tri-svg" viewBox="-32 -32 364 284" xmlns="http://www.w3.org/2000/svg" style="pointer-events:all;">
+        <polygon points="150,18 24,182 276,182" fill="none" stroke="#222" stroke-width="1.2" stroke-dasharray="5,4"/>
+        <circle cx="24" cy="182" r="3" fill="#222"/>
+        <circle cx="276" cy="182" r="3" fill="#222"/>
+        <circle cx="150" cy="18" r="3" fill="#222"/>
+
+        <!-- Nodo top: Entreno -->
+        <g class="tri-node" data-key="entreno" role="button" tabindex="0" aria-label="Entreno">
+          <circle cx="150" cy="18" r="28" fill="#141414" stroke="#2a2a2a" stroke-width="1.2"/>
+          <text x="150" y="23" text-anchor="middle" font-size="22" font-family="Apple Color Emoji,Segoe UI Emoji,sans-serif">🏋️</text>
+          <text x="150" y="58" text-anchor="middle" font-size="11" fill="#aaa" font-family="-apple-system,BlinkMacSystemFont,sans-serif">Entreno</text>
+        
+          <rect x="118" y="-14" width="64" height="64" fill="transparent" style="cursor:pointer"/>
+        </g>
+
+        <!-- Nodo BL: Creatina — pote SVG inline -->
+        <g class="tri-node" data-key="creatina" role="button" tabindex="0" aria-label="Creatina">
+          <circle cx="24" cy="182" r="28" fill="#141414" stroke="#2a2a2a" stroke-width="1.2"/>
+          <!-- pote: tapa -->
+          <rect x="14" y="168" width="20" height="4" rx="1.5" fill="#333" stroke="#555" stroke-width="0.8"/>
+          <!-- pote: cuerpo -->
+          <rect x="12" y="172" width="24" height="16" rx="2" fill="#1e1e1e" stroke="#555" stroke-width="0.8"/>
+          <!-- texto CREA -->
+          <text x="24" y="184" text-anchor="middle" font-size="6" fill="#c9a84c" font-family="-apple-system,BlinkMacSystemFont,sans-serif" font-weight="700">CREA</text>
+          <text x="24" y="218" text-anchor="middle" font-size="11" fill="#aaa" font-family="-apple-system,BlinkMacSystemFont,sans-serif">Creatina</text>
+        
+          <rect x="-8" y="150" width="64" height="64" fill="transparent" style="cursor:pointer"/>
+        </g>
+
+        <!-- Nodo BR: Proteina — sachet WHEY -->
+        <g class="tri-node" data-key="proteina" role="button" tabindex="0" aria-label="Proteina">
+          <circle cx="276" cy="182" r="28" fill="#141414" stroke="#2a2a2a" stroke-width="1.2"/>
+          <!-- sachet cuerpo -->
+          <path d="M264 170 Q264 167 276 167 Q288 167 288 170 L289 196 Q289 198 276 198 Q263 198 263 196 Z" fill="#e0e0e0" stroke="#999" stroke-width="0.8"/>
+          <!-- franja verde -->
+          <path d="M264 170 Q264 167 276 167 Q288 167 288 170 L288 175 Q276 177 264 175 Z" fill="#6db33f"/>
+          <!-- texto WHEY -->
+          <text x="276" y="186" text-anchor="middle" font-size="7" fill="#111" font-family="-apple-system,BlinkMacSystemFont,sans-serif" font-weight="900">WHEY</text>
+          <text x="276" y="194" text-anchor="middle" font-size="4.5" fill="#555" font-family="-apple-system,BlinkMacSystemFont,sans-serif">PROTEIN</text>
+          <!-- label + sublabel -->
+          <text x="276" y="213" text-anchor="middle" font-size="11" fill="#aaa" font-family="-apple-system,BlinkMacSystemFont,sans-serif">Proteína</text>
+          <text x="276" y="226" text-anchor="middle" font-size="8.5" fill="#555" font-family="-apple-system,BlinkMacSystemFont,sans-serif">(si no llegás con las comidas)</text>
+        
+          <rect x="244" y="150" width="64" height="64" fill="transparent" style="cursor:pointer"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- PANEL 3: abajo derecha -->
+    <div class="panel">
+      <div class="panel-meta">
+        <p class="panel-num">03 / 03</p>
+        <p class="panel-label">Los tres pilares para</p>
+        <h2 class="panel-title">Armar tu <em>plato</em></h2>
+        <p class="panel-sub">Nutrición base diaria</p>
+      </div>
+      <svg class="tri-svg" viewBox="-32 -32 364 294" xmlns="http://www.w3.org/2000/svg" style="pointer-events:all;">
+        <polygon points="150,18 24,182 276,182" fill="none" stroke="#222" stroke-width="1.2" stroke-dasharray="5,4"/>
+        <circle cx="24" cy="182" r="3" fill="#222"/>
+        <circle cx="276" cy="182" r="3" fill="#222"/>
+        <circle cx="150" cy="18" r="3" fill="#222"/>
+
+        <!-- Nodo top: Proteinas animales -->
+        <g class="tri-node" data-key="carnes" role="button" tabindex="0" aria-label="Proteinas">
+          <circle cx="150" cy="18" r="28" fill="#141414" stroke="#2a2a2a" stroke-width="1.2"/>
+          <text x="150" y="23" text-anchor="middle" font-size="22" font-family="Apple Color Emoji,Segoe UI Emoji,sans-serif">🥩</text>
+          <text x="150" y="58" text-anchor="middle" font-size="11" fill="#aaa" font-family="-apple-system,BlinkMacSystemFont,sans-serif">Proteínas</text>
+          <text x="150" y="70" text-anchor="middle" font-size="8.5" fill="#555" font-family="-apple-system,BlinkMacSystemFont,sans-serif">carne · pollo · pescado</text>
+        
+          <rect x="118" y="-14" width="64" height="64" fill="transparent" style="cursor:pointer"/>
+        </g>
+
+        <!-- Nodo BL: Vegetales -->
+        <g class="tri-node" data-key="vegetales" role="button" tabindex="0" aria-label="Vegetales">
+          <circle cx="24" cy="182" r="28" fill="#141414" stroke="#2a2a2a" stroke-width="1.2"/>
+          <text x="24" y="187" text-anchor="middle" font-size="22" font-family="Apple Color Emoji,Segoe UI Emoji,sans-serif">🥦</text>
+          <text x="24" y="218" text-anchor="middle" font-size="11" fill="#aaa" font-family="-apple-system,BlinkMacSystemFont,sans-serif">Vegetales</text>
+        
+          <rect x="-8" y="150" width="64" height="64" fill="transparent" style="cursor:pointer"/>
+        </g>
+
+        <!-- Nodo BR: Carbos -->
+        <g class="tri-node" data-key="carbosplato" role="button" tabindex="0" aria-label="Carbos">
+          <circle cx="276" cy="182" r="28" fill="#141414" stroke="#2a2a2a" stroke-width="1.2"/>
+          <text x="276" y="187" text-anchor="middle" font-size="22" font-family="Apple Color Emoji,Segoe UI Emoji,sans-serif">🍚</text>
+          <text x="276" y="218" text-anchor="middle" font-size="11" fill="#aaa" font-family="-apple-system,BlinkMacSystemFont,sans-serif">Carbos</text>
+        
+          <rect x="244" y="150" width="64" height="64" fill="transparent" style="cursor:pointer"/>
+        </g>
+      </svg>
+    </div>
+
+  </div><!-- /grid -->
+
+  <p class="footer-line">Entrenamiento basado en evidencia</p>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal-box">
+    <button class="modal-close" onclick="closeModal()" aria-label="Cerrar">&times;</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+const data = {
+  sueno: {
+    title: "Sueño", tag: "Recuperación & rendimiento",
+    html: `
+      <h3>Por qué es el pilar más importante</h3>
+      <p>El sueño es cuando ocurre la mayoría de la síntesis proteica muscular, liberación de hormona de crecimiento (GH) y reparación del SNC. Dormir menos de <span class="hl">7 horas</span> reduce el rendimiento, aumenta el cortisol, disminuye la testosterona y sabotea la pérdida de grasa aunque la dieta sea perfecta.</p>
+      <h3>Cuánto dormir</h3>
+      <ul>
+        <li><span class="hl">7–9 horas</span> para adultos activos (Walker, 2017; Consensus Statement AASM 2015).</li>
+        <li>Atletas de alto volumen: apuntar a 9+ hs cuando sea posible.</li>
+        <li>La "deuda de sueño" no se paga completamente con un fin de semana.</li>
+      </ul>
+      <h3>Optimizar la calidad</h3>
+      <ul>
+        <li>Temperatura del cuarto: <span class="hl">17–19 °C</span> es el rango óptimo.</li>
+        <li>Oscuridad total o antifaz. La luz artificial inhibe la melatonina.</li>
+        <li>Cortar pantallas 30–60 min antes (luz azul retrasa el inicio del sueño).</li>
+        <li>Rutina de hora fija: acostarse y levantarse siempre a la misma hora ancla el ritmo circadiano.</li>
+        <li>No entrenar intenso 2–3 horas antes de dormir (eleva core temp y noradrenalina).</li>
+      </ul>
+      <h3>Suplementos con evidencia</h3>
+      <ul>
+        <li><span class="hl">Magnesio glicinato o L-treonato</span>: 200–400 mg antes de dormir. Reduce el tiempo de inicio del sueño.</li>
+        <li><span class="hl">Melatonina</span>: 0.5–1 mg (dosis baja es tan efectiva como 5–10 mg). Útil para jet lag o desfasaje de horario. No es sedante.</li>
+        <li><span class="hl">Ashwagandha</span> (KSM-66, 300–600 mg): reduce cortisol nocturno y mejora calidad subjetiva del sueño.</li>
+      </ul>
+      <div class="sources"><h3>Fuentes</h3>
+        <p>Walker MP. <em>Why We Sleep.</em> Scribner, 2017.<br>
+        Watson NF et al. AASM Consensus Statement. <em>J Clin Sleep Med.</em> 2015.<br>
+        Abbasi B et al. Magnesium & insomnia. <em>J Res Med Sci.</em> 2012.<br>
+        Chandrasekhar K et al. Ashwagandha RCT. <em>Indian J Psychol Med.</em> 2012.</p>
+      </div>`
+  },
+  cafeina: {
+    title: "Cafeína", tag: "Ergogénico #1 basado en evidencia",
+    html: `
+      <h3>Qué hace</h3>
+      <p>Bloquea receptores de adenosina (molécula que induce sueño/fatiga), aumenta adrenalina, mejora la potencia, resistencia, concentración y percepción del esfuerzo. Es el suplemento ergogénico con más evidencia de todos.</p>
+      <h3>Dosis óptima</h3>
+      <ul>
+        <li><span class="hl">3–6 mg/kg de peso corporal</span>. Para 70 kg: 210–420 mg.</li>
+        <li>Dosis bajas (3 mg/kg) dan el 90% del beneficio con menos efectos adversos.</li>
+        <li>Más de 6 mg/kg → ansiedad, taquicardia, insomnio sin más rendimiento.</li>
+      </ul>
+      <h3>Timing</h3>
+      <ul>
+        <li>Tomar <span class="hl">30–60 minutos antes</span> del entreno (pico plasmático a los 45 min).</li>
+        <li>La vida media es <span class="hl">5–6 horas</span>. Un café a las 2 PM = la mitad aún circula a las 8 PM.</li>
+        <li>Para proteger el sueño: última toma antes de las 12–13 hs si dormís a las 22–23 hs.</li>
+      </ul>
+      <h3>Qué café elegir</h3>
+      <ul>
+        <li><span class="hl">Café tostado (natural)</span>: más cafeína, mejor perfil antioxidante (clorogénicos). Es la primera opción.</li>
+        <li><span class="hl">Café torrado (con azúcar quemada)</span>: menor contenido de cafeína y antioxidantes degradados. No recomendado si el objetivo es rendimiento.</li>
+        <li><span class="hl">Espresso vs filtrado</span>: el espresso tiene más cafeína por ml, pero una taza de filtrado (200 ml) tiene igual o más cafeína total. Depende del volumen.</li>
+        <li>Cafeína anhidra (pastillas, pre-workouts): más predecible en dosis, mismos efectos.</li>
+      </ul>
+      <h3>Tolerancia y ciclado</h3>
+      <ul>
+        <li>La tolerancia se desarrolla en 7–12 días de uso diario.</li>
+        <li>Estrategia: reservar para días de entreno o hacer un <span class="hl">break de 7–14 días</span> cada 2 meses.</li>
+        <li>No tomar en ayunas si genera acidez: con leche o después de un snack.</li>
+      </ul>
+      <h3>Mitos</h3>
+      <ul>
+        <li>❌ "La cafeína deshidrata": a dosis normales el efecto diurético es mínimo y compensado por el líquido de la bebida.</li>
+        <li>❌ "El café descafeinado no sirve": tiene 5–15 mg de cafeína por taza y conserva los polifenoles.</li>
+      </ul>
+      <div class="sources"><h3>Fuentes</h3>
+        <p>Grgic J et al. Effects of caffeine on performance. <em>Br J Sports Med.</em> 2020.<br>
+        Guest NS et al. ISSN Position Stand: Caffeine. <em>J Int Soc Sports Nutr.</em> 2021.<br>
+        Pickering C & Grgic J. Caffeine and exercise. <em>Sports Med.</em> 2019.</p>
+      </div>`
+  },
+  carbospre: {
+    title: "Carbos pre-entreno", tag: "Energía & rendimiento",
+    html: `
+      <h3>Por qué importan</h3>
+      <p>El glucógeno muscular y hepático es el combustible principal en entrenos de alta intensidad. Llegar con reservas bajas reduce la potencia, el volumen tolerable y la calidad de la sesión.</p>
+      <h3>Timing y cantidad</h3>
+      <ul>
+        <li><span class="hl">1–4 horas antes</span>: comida completa con 1–4 g/kg de carbos (arroz, avena, papa).</li>
+        <li><span class="hl">30–60 min antes</span> (comida ligera): 0.5–1 g/kg de carbos de digestión rápida.</li>
+        <li><span class="hl">Banana</span>: ~25 g de carbos, fácil digestión, potasio. Ideal si el estómago es sensible.</li>
+        <li><span class="hl">Miel</span>: ~17 g de carbos por cucharada, mezcla de glucosa y fructosa. Funciona bien sola o con un café.</li>
+      </ul>
+      <h3>¿Entrenar en ayunas?</h3>
+      <ul>
+        <li>Para sesiones de baja intensidad (caminata, yoga): funciona bien.</li>
+        <li>Para fuerza o HIIT: el rendimiento cae un 5–15% promedio. No recomendado si el objetivo es maximizar ganancias.</li>
+        <li>Si preferís ayunas: al menos cafeína + electrolitos.</li>
+      </ul>
+      <h3>Post-entreno</h3>
+      <ul>
+        <li>La ventana anabólica no es tan estrecha como se creyó. Prioridad: cubrir proteína y carbos dentro de las <span class="hl">2 horas</span>.</li>
+        <li>Ratio orientativo: <span class="hl">3:1 carbos/proteína</span> en sesiones de alto volumen o resistencia.</li>
+      </ul>
+      <div class="sources"><h3>Fuentes</h3>
+        <p>Thomas DT et al. AND/DC/ACSM Position Statement. <em>J Acad Nutr Diet.</em> 2016.<br>
+        Kerksick CM et al. ISSN Exercise & Sport Nutrition Review. <em>J Int Soc Sports Nutr.</em> 2017.</p>
+      </div>`
+  },
+  entreno: {
+    title: "Entrenamiento", tag: "El estímulo que lo activa todo",
+    html: `
+      <h3>Principios con más evidencia para ganar masa</h3>
+      <ul>
+        <li><span class="hl">Sobrecarga progresiva</span>: agregar peso, reps o sets con el tiempo. Es el driver principal de la hipertrofia.</li>
+        <li><span class="hl">Volumen semanal por grupo muscular</span>: 10–20 series semanales para hipertrofia (Schoenfeld, 2010). Mínimo efectivo: ~6–8 series.</li>
+        <li><span class="hl">Rango de repeticiones</span>: 5–30 reps son igual de efectivos si se llega cerca del fallo (±2 RIR). No hay un rango "mágico".</li>
+        <li><span class="hl">Frecuencia</span>: entrenar cada músculo 2 veces por semana supera a 1 vez (meta-análisis Schoenfeld, 2016).</li>
+        <li><span class="hl">Descanso entre series</span>: 2–5 minutos para fuerza máxima. 60–90 s para hipertrofia también funciona.</li>
+      </ul>
+      <h3>Para pérdida de grasa</h3>
+      <ul>
+        <li>El entrenamiento de fuerza preserva la masa muscular en déficit calórico. No descuidarlo.</li>
+        <li>El cardio es válido para crear déficit adicional. LISS (caminar, bici suave) es menos catabólico que HIIT en déficit.</li>
+        <li>No hace falta cardio si el déficit está cubierto por dieta.</li>
+      </ul>
+      <h3>Recuperación</h3>
+      <ul>
+        <li>Los músculos crecen en el <span class="hl">descanso</span>, no durante el entreno.</li>
+        <li>Síntomas de sobreentrenamiento: rendimiento estancado o en baja, insomnio, irritabilidad, frecuencia cardíaca basal elevada.</li>
+      </ul>
+      <div class="sources"><h3>Fuentes</h3>
+        <p>Schoenfeld BJ. Mechanisms of hypertrophy. <em>J Strength Cond Res.</em> 2010.<br>
+        Schoenfeld BJ et al. Effects of resistance training frequency. <em>Sports Med.</em> 2016.<br>
+        Morton RW et al. Load and volume for hypertrophy. <em>J Physiol.</em> 2016.</p>
+      </div>`
+  },
+  creatina: {
+    title: "Creatina", tag: "Suplemento más estudiado en deporte",
+    html: `
+      <h3>Qué hace</h3>
+      <p>Aumenta las reservas de fosfocreatina muscular, lo que mejora la resíntesis de ATP en esfuerzos de alta intensidad (0–10 s). Resultado: más fuerza, más potencia, más reps, mejor recuperación entre series. También hay evidencia creciente de beneficios cognitivos.</p>
+      <h3>Dosis</h3>
+      <ul>
+        <li><span class="hl">3–5 g diarios</span> de mantenimiento. Forma más estudiada: monohidrato de creatina.</li>
+        <li>Fase de carga (opcional): 20 g/día divididos en 4 tomas x 5–7 días. Acelera la saturación pero no es necesaria. Sin carga, la saturación ocurre en 3–4 semanas.</li>
+        <li>Las formas "premium" (Kre-Alkalyn, HCL, etc.) no muestran superioridad en estudios. El monohidrato es igual de efectivo y más barato.</li>
+      </ul>
+      <h3>Cuándo tomarla</h3>
+      <ul>
+        <li>El timing no es crítico. Estudios sugieren un leve beneficio tomándola <span class="hl">post-entreno</span>, pero lo que más importa es tomarla todos los días.</li>
+        <li>Con una comida o carbohidratos: mejora levemente la absorción (insulina facilita la captación).</li>
+        <li>Días de descanso: tomarla igual (mantenimiento de depósitos).</li>
+      </ul>
+      <h3>Mitos desmentidos</h3>
+      <ul>
+        <li>❌ "Daña los riñones": falso en personas sanas. Meta-análisis no muestran daño renal.</li>
+        <li>❌ "Hay que ciclarla": no hay evidencia que respalde el ciclado. Se puede tomar continuo.</li>
+        <li>❌ "Retiene agua de forma permanente": retiene agua intramuscular al inicio (1–2 kg), parte del mecanismo de acción.</li>
+        <li>❌ "Solo sirve para culturismo": mejora rendimiento en deportes de equipo, atletismo e incluso función cognitiva bajo estrés.</li>
+      </ul>
+      <h3>Para quién es más útil</h3>
+      <ul>
+        <li>Vegetarianos y veganos: mayor beneficio (menor ingesta basal de creatina por dieta).</li>
+        <li>Mayores de 50 años: evidencia emergente en preservación de masa muscular y función cognitiva.</li>
+      </ul>
+      <div class="sources"><h3>Fuentes</h3>
+        <p>Lanhers C et al. Creatine supplementation and upper limb strength. <em>Eur J Sport Sci.</em> 2017.<br>
+        Rawson ES & Volek JS. Creatine & resistance exercise. <em>J Strength Cond Res.</em> 2003.<br>
+        ISSN Position Stand: Creatine. <em>J Int Soc Sports Nutr.</em> 2017.</p>
+      </div>`
+  },
+  proteina: {
+    title: "Proteína", tag: "El macronutriente estructural",
+    html: `
+      <h3>Cuánta proteína necesitás</h3>
+      <ul>
+        <li>Para ganar músculo o preservarlo en déficit: <span class="hl">1.6–2.2 g/kg de peso corporal/día</span> (meta-análisis Morton, 2018).</li>
+        <li>Personas mayores (>60 años) o en déficit calórico: apuntar al extremo alto (2.2–2.5 g/kg).</li>
+        <li>El límite superior donde más proteína deja de sumar hipertrofia: ~2.2 g/kg en la mayoría de las personas.</li>
+      </ul>
+      <h3>Distribución diaria</h3>
+      <ul>
+        <li>Distribuir en <span class="hl">3–5 comidas</span> con ~0.4 g/kg cada una maximiza la síntesis proteica vs. comer todo junto.</li>
+        <li>Cada comida debería tener al menos <span class="hl">20–40 g de proteína</span> para estimular la síntesis al máximo.</li>
+        <li>La proteína antes de dormir (<span class="hl">caseína o queso cottage</span>, ~30–40 g) estimula la síntesis nocturna.</li>
+      </ul>
+      <h3>Timing post-entreno</h3>
+      <ul>
+        <li>La "ventana anabólica" es más amplia de lo que se creía: tenés <span class="hl">hasta 2 horas</span> post-entreno para consumir proteína.</li>
+        <li>Si entrenas en ayunas: prioridad comer proteína lo antes posible después.</li>
+      </ul>
+      <h3>Suplemento de proteína</h3>
+      <ul>
+        <li><span class="hl">Whey concentrado</span>: digestión rápida, alto valor biológico. Ideal post-entreno o en cualquier momento del día.</li>
+        <li><span class="hl">Whey isolado</span>: más puro, mejor para intolerancia a la lactosa. No es necesario si el concentrado se tolera bien.</li>
+        <li><span class="hl">Caseína</span>: digestión lenta. Ideal antes de dormir.</li>
+        <li>Proteína vegetal (arroz + arveja combinados): igual de efectiva que el whey según estudios recientes (Pinckaers, 2021).</li>
+      </ul>
+      <h3>Mitos</h3>
+      <ul>
+        <li>❌ "Más de 30 g por comida no se absorbe": falso. Todo se absorbe, la diferencia es la velocidad.</li>
+        <li>❌ "Daña los riñones en personas sanas": no hay evidencia en función renal normal.</li>
+        <li>❌ "La proteína vegetal no es buena": combinando fuentes distintas o con leucina adicional, es igual de efectiva.</li>
+      </ul>
+      <div class="sources"><h3>Fuentes</h3>
+        <p>Morton RW et al. Protein supplementation meta-analysis. <em>Br J Sports Med.</em> 2018.<br>
+        Stokes T et al. Recent perspectives on protein ingestion. <em>Nutrients.</em> 2018.<br>
+        Res PT et al. Protein ingestion before sleep. <em>Med Sci Sports Exerc.</em> 2012.<br>
+        Pinckaers PJM et al. Plant vs animal protein. <em>Sports Med.</em> 2021.</p>
+      </div>`
+  },
+  carnes: {
+    title: "Proteínas animales", tag: "Fuentes alimentarias de proteína",
+    html: `
+      <h3>Las mejores fuentes</h3>
+      <ul>
+        <li><span class="hl">Pescados grasos</span> (salmón, caballa, sardina, atún): proteína completa + omega-3 (EPA/DHA). Prioridad alta. 2–3 veces por semana.</li>
+        <li><span class="hl">Huevo entero</span>: proteína de referencia (valor biológico más alto), colina, vitaminas liposolubles. 2–4 huevos/día son seguros en personas sanas.</li>
+        <li><span class="hl">Pollo / pavo (pechuga)</span>: alta proteína, baja grasa. Versátil y económico.</li>
+        <li><span class="hl">Carne vacuna magra</span> (lomo, nalga, peceto): creatina, hierro heme, zinc, B12. 3–4 veces por semana es razonable.</li>
+        <li><span class="hl">Lácteos</span> (queso cottage, ricota, yogur griego): caseína + whey natural, calcio. Excelentes opciones snack.</li>
+      </ul>
+      <h3>Cantidad en el plato</h3>
+      <ul>
+        <li>Objetivo: <span class="hl">30–50 g de proteína por comida principal</span> (150–200 g de carne/pollo/pescado cocido).</li>
+        <li>La palma de la mano = referencia práctica para 1 porción de proteína (~25–30 g).</li>
+      </ul>
+      <h3>Carne roja y salud</h3>
+      <ul>
+        <li>Carne roja no procesada en cantidades moderadas (no más de 500 g/semana cocida) no muestra asociación fuerte con mortalidad en meta-análisis recientes.</li>
+        <li>Carnes procesadas (embutidos, fiambres): sí asociadas a mayor riesgo cardiovascular y colorrectal. Limitar a consumo ocasional.</li>
+      </ul>
+      <div class="sources"><h3>Fuentes</h3>
+        <p>van Vliet S et al. Consumption of whole eggs vs egg whites. <em>Am J Clin Nutr.</em> 2017.<br>
+        Zhao WT et al. Red meat & colorectal cancer. <em>Eur J Nutr.</em> 2017.<br>
+        Calder PC. Omega-3 fatty acids and inflammation. <em>Eur J Pharmacol.</em> 2011.</p>
+      </div>`
+  },
+  vegetales: {
+    title: "Vegetales", tag: "Base de micronutrientes y fibra",
+    html: `
+      <h3>Los más recomendados</h3>
+      <ul>
+        <li><span class="hl">Vegetales de hoja verde</span> (espinaca, acelga, rúcula, kale): hierro, magnesio, folato, vitamina K, antioxidantes. Comer en cantidad generosa diariamente.</li>
+        <li><span class="hl">Brócoli / coliflor / repollitos de Bruselas</span>: sulforafano (efecto anticancerígeno potencial), fibra, vitamina C.</li>
+        <li><span class="hl">Morrón / pimiento</span>: vitamina C (más que la naranja), luteína, capsaicina (rojo).</li>
+        <li><span class="hl">Cebolla y ajo</span>: quercetina, alicina, efectos antiinflamatorios y cardiovasculares.</li>
+        <li><span class="hl">Tomate</span>: licopeno (mejor biodisponible cocinado con aceite de oliva), vitamina C.</li>
+        <li><span class="hl">Zanahoria</span>: beta-caroteno (vitamina A), fibra soluble.</li>
+        <li><span class="hl">Hongos / champiñones</span>: única fuente vegetal de vitamina D (si se expusieron a UV), selenio, umami.</li>
+      </ul>
+      <h3>Cuánto comer</h3>
+      <ul>
+        <li><span class="hl">400 g de verduras/día o más</span> es la recomendación de la OMS con evidencia más robusta para reducir mortalidad.</li>
+        <li>Llenar <span class="hl">la mitad del plato</span> con vegetales en comidas principales es una regla práctica.</li>
+        <li>Variedad de colores = variedad de fitoquímicos. No quedarse solo en 2–3 tipos.</li>
+      </ul>
+      <h3>Crudos vs cocidos</h3>
+      <ul>
+        <li>Cocinar aumenta la biodisponibilidad de licopeno (tomate), beta-caroteno (zanahoria) y sulforafano precursor (brócoli al vapor: mejor que hervido).</li>
+        <li>Crudos preservan vitamina C y enzimas. Lo ideal: variedad de ambas formas.</li>
+      </ul>
+      <div class="sources"><h3>Fuentes</h3>
+        <p>Aune D et al. Fruit and vegetable intake, meta-analysis of 95 studies. <em>Int J Epidemiol.</em> 2017.<br>
+        Vermeulen M et al. Bioavailability of sulforaphane. <em>J Nutr.</em> 2008.<br>
+        WHO. Diet, Nutrition and the Prevention of Chronic Diseases. 2003.</p>
+      </div>`
+  },
+  carbosplato: {
+    title: "Carbos en el plato", tag: "Ajustar según objetivo y gasto",
+    html: `
+      <h3>El principio general</h3>
+      <p>Los carbohidratos no son el enemigo. Son el combustible principal del cerebro y del músculo en actividad intensa. Cuántos comer y de qué fuente depende de tu nivel de actividad y objetivos.</p>
+      <h3>Fuentes según necesidad calórica</h3>
+      <ul>
+        <li><span class="hl">Si necesitás pocos carbos</span> (déficit, poca actividad): priorizá frutas — frutillas, arándanos, kiwi, manzana. Alto volumen, fibra, micronutrientes, bajo índice glucémico.</li>
+        <li><span class="hl">Si necesitás un volumen intermedio</span>: raíces y tubérculos — batata (vitamina A, potasio, IG moderado), papa (el alimento con mayor índice de saciedad), remolacha (nitratos que mejoran el rendimiento aeróbico).</li>
+        <li><span class="hl">Si necesitás muchos carbos</span> (voluminización, doble turno, deportes de resistencia): arroz y avena — arroz blanco pre/post-entreno, avena con betaglucano para saciedad y colesterol.</li>
+      </ul>
+      <h3>Porción orientativa en el plato</h3>
+      <ul>
+        <li><span class="hl">Déficit calórico / poca actividad</span>: 1/4 del plato con carbos.</li>
+        <li><span class="hl">Mantenimiento / actividad moderada</span>: 1/3 del plato.</li>
+        <li><span class="hl">Voluminización / atleta de resistencia</span>: 1/2 del plato o más.</li>
+      </ul>
+      <h3>Fuentes según momento del día</h3>
+      <ul>
+        <li><span class="hl">Pre-entreno (1–2 hs antes)</span>: arroz blanco, avena, banana, papa cocida. Digestión fácil.</li>
+        <li><span class="hl">Post-entreno</span>: carbo de rápida digestión para reponer glucógeno. Arroz + proteína.</li>
+        <li><span class="hl">Noche</span>: no hay evidencia de que los carbos nocturnos engorden más. Lo que importa es el total diario.</li>
+      </ul>
+      <h3>Carbos que priorizar</h3>
+      <ul>
+        <li>Con fibra (avena, legumbres, batata, arroz integral) para saciedad y microbioma.</li>
+        <li>Carbos simples (arroz blanco, banana, miel): alrededor del entreno para máxima disponibilidad.</li>
+        <li>Reducir: ultraprocesados, harinas refinadas + grasas (galletitas, facturas). No porque sean carbos sino por la densidad calórica vacía.</li>
+      </ul>
+      <div class="sources"><h3>Fuentes</h3>
+        <p>Burke LM et al. Carbohydrates for training and competition. <em>J Sports Sci.</em> 2011.<br>
+        Thomas DT et al. Nutrition & Athletic Performance Position Paper. <em>J Acad Nutr Diet.</em> 2016.<br>
+        Holt SH et al. Satiety index of common foods. <em>Eur J Clin Nutr.</em> 1995.<br>
+        Jones AM. Dietary nitrate and exercise performance. <em>Appl Physiol Nutr Metab.</em> 2014.</p>
+      </div>`
+  }
+};
+
+function openModal(key) {
+  const d = data[key];
+  if (!d) return;
+  document.getElementById('modal-content').innerHTML =
+    '<h2>' + d.title + '</h2><p class="mtag">' + d.tag + '</p>' + d.html;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+}
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
+
+// Touch + click unificado — funciona en iOS, Android y desktop
+function handleNodeEvent(e) {
+  var node = e.target.closest('[data-key]');
+  if (node) {
+    e.preventDefault();
+    openModal(node.getAttribute('data-key'));
+  }
+}
+document.addEventListener('touchstart', handleNodeEvent, { passive: false });
+document.addEventListener('click', handleNodeEvent);
+</script>
+</body>
+</html>
